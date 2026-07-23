@@ -1,0 +1,197 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  .login-container {
+  
+    min-height: 100vh;
+  
+    display: flex;
+  
+    justify-content: center;
+  
+    align-items: center;
+  
+    background:
+      linear-gradient(
+        135deg,
+        #0f172a,
+        #111827,
+        #1e293b
+      );
+  
+    font-family: 'Inter', sans-serif;
+  
+    padding: 20px;
+  
+  }
+  
+  .login-card {
+  
+    width: 400px;
+  
+    background: rgba(17,24,39,0.95);
+  
+    padding: 40px;
+  
+    border-radius: 20px;
+  
+    border:
+      1px solid rgba(255, 255, 255, 0.863);
+  
+    box-shadow:
+      0 0 25px rgba(212,175,55,0.25);
+  
+    backdrop-filter: blur(10px);
+  
+  }
+  
+  .login-title {
+  
+    text-align: center;
+  
+    font-size: 32px;
+  
+    font-weight: 700;
+  
+    margin-bottom: 30px;
+  
+    color: gold;
+  
+  }
+  
+  .login-input {
+  
+    width: 100%;
+  
+    padding: 14px;
+  
+    margin-bottom: 18px;
+  
+    border-radius: 10px;
+  
+    border: 1px solid #374151;
+  
+    background: #1f2937;
+  
+    color: white;
+  
+    font-size: 15px;
+  
+    outline: none;
+  
+    transition: 0.3s;
+  
+  }
+  
+  .login-input:focus {
+  
+    border-color: gold;
+  
+    box-shadow:
+      0 0 10px rgba(255,215,0,0.4);
+  
+  }
+  
+  .login-button {
+  
+    width: 100%;
+  
+    padding: 14px;
+  
+    border: none;
+  
+    border-radius: 10px;
+  
+    background:
+      linear-gradient(
+        45deg,
+        gold,
+        #f5c542
+      );
+  
+    color: black;
+  
+    font-size: 16px;
+  
+    font-weight: bold;
+  
+    cursor: pointer;
+  
+    transition: 0.3s;
+  
+  }
+  
+  .login-button:hover {
+  
+    transform: scale(1.03);
+  
+    box-shadow:
+      0 0 15px rgba(255,215,0,0.4);
+  
+  }
+  
+  .login-button:disabled {
+  
+    background: gray;
+  
+    cursor: not-allowed;
+  
+  }
+  
+  .login-footer {
+  
+    text-align: center;
+  
+    margin-top: 20px;
+  
+    color: #d1d5db;
+  
+    font-size: 14px;
+  
+  }
+  
+  .login-link {
+  
+    color: gold;
+  
+    cursor: pointer;
+  
+    font-weight: 600;
+  
+  }
+  /* DISABLED BUTTON */
+
+.login-button:disabled {
+
+  background: #6b7280;
+
+  cursor: not-allowed;
+
+  opacity: 0.6;
+
+  box-shadow: none;
+
+  transform: none;
+}
+
+
+
+/* ACTIVE BUTTON */
+
+.login-button.active {
+
+  background:
+    linear-gradient(
+      45deg,
+      gold,
+      #f5c542
+    );
+
+  color: black;
+
+  box-shadow:
+    0 0 18px rgba(255,215,0,0.45);
+}

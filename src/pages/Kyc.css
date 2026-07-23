@@ -1,0 +1,155 @@
+* {
+
+    font-family:
+      "Inter",
+      sans-serif;
+  
+  }
+  
+  .kyc-container {
+  
+    min-height: 100vh;
+  
+    background:
+      linear-gradient(
+        135deg,
+        #050816,
+        #111827
+      );
+  
+    display: flex;
+  
+    justify-content: center;
+  
+    align-items: center;
+  
+    padding: 20px;
+  
+  }
+  
+  .kyc-card {
+  
+    width: 420px;
+  
+    background:
+      rgba(17,24,39,0.95);
+  
+    border:
+      1px solid gold;
+  
+    border-radius: 20px;
+  
+    padding: 40px;
+  
+    box-shadow:
+      0 0 35px
+      rgba(255,215,0,0.15);
+  
+    backdrop-filter:
+      blur(10px);
+  
+  }
+  
+  .kyc-title {
+  
+    color: gold;
+  
+    text-align: center;
+  
+    margin-bottom: 30px;
+  
+    font-size: 32px;
+  
+    font-weight: 700;
+  
+  }
+  
+  .kyc-input {
+  
+    width: 100%;
+  
+    padding: 14px;
+  
+    margin-bottom: 20px;
+  
+    border-radius: 10px;
+  
+    border:
+      1px solid #374151;
+  
+    background:
+      #1f2937;
+  
+    color: white;
+  
+    font-size: 15px;
+  
+    outline: none;
+  
+    transition: 0.3s;
+  
+    box-sizing: border-box;
+  
+  }
+  
+  .kyc-input:focus {
+  
+    border-color: gold;
+  
+    box-shadow:
+      0 0 10px
+      rgba(255,215,0,0.3);
+  
+  }
+  
+  .kyc-button {
+  
+    width: 100%;
+  
+    padding: 14px;
+  
+    border: none;
+  
+    border-radius: 10px;
+  
+    background:
+      linear-gradient(
+        45deg,
+        gold,
+        #facc15
+      );
+  
+    color: black;
+  
+    font-size: 16px;
+  
+    font-weight: 700;
+  
+    cursor: pointer;
+  
+    transition: 0.3s;
+  
+  }
+  
+  .kyc-button:hover {
+  
+    transform:
+      translateY(-2px);
+  
+    box-shadow:
+      0 0 15px
+      rgba(255,215,0,0.4);
+  
+  }
+  
+  .kyc-button:disabled {
+  
+    background: gray;
+  
+    cursor: not-allowed;
+  
+    transform: none;
+  
+    box-shadow: none;
+  
+  }

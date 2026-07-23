@@ -1,0 +1,155 @@
+/* ===== GLOBAL FONT ===== */
+body {
+    font-family: 'Inter', sans-serif;
+    background: #08131b;
+    margin: 0;
+    color: white;
+  }
+  
+  /* ===== MAIN CONTAINER ===== */
+  .bs-container {
+    display: grid;
+    grid-template-columns: 1.9fr 1.4fr;
+    gap: 15px;
+    margin-top: 4px;
+  }
+  
+  /* ===== FEATURES BAR ===== */
+  .bs-features-bar {
+    display: flex;
+    align-items: center;              /* 🔥 vertical align */
+    justify-content: space-between;
+    background: #0b1a24;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 10px 16px;
+    min-height: 70px;                 /* 🔥 instead of fixed height */
+  }
+  
+  /* each item */
+  .bs-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 120px;                 /* 🔥 prevents squeezing */
+  }
+  
+  /* top row */
+  .bs-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  /* icon */
+  .icon {
+    color: #d4af37;
+    font-size: 14px;
+  }
+  
+  /* title */
+  .bs-item .title {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  
+  /* description */
+  .bs-item .desc {
+    font-size: 11px;
+    color: #aaa;
+    margin-left: 18px;                /* 🔥 better alignment */
+    line-height: 1.2;
+  }
+  
+  /* ===== PARTNERS ===== */
+  .bs-partners {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: #0b1a24;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    min-height: 70px;                 /* 🔥 fix */
+  }
+  
+  /* left text */
+  .bs-partner-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  
+  .bs-partner-text p {
+    margin: 0;
+    font-size: 12px;
+    color: #aaa;
+  }
+  
+  /* divider */
+  .bs-divider {
+    width: 1px;
+    height: 30px;
+    background: rgba(255,255,255,0.1);
+    margin: 0 12px;
+  }
+  
+  /* logos */
+  .bs-logos {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+  }
+  
+  /* each logo */
+  .bs-logo-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  /* image */
+  .bs-logo-item img {
+    height: 30px;
+  }
+  
+  /* text */
+  .bs-logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .logo-title {
+    font-size: 11px;
+    font-weight: 600;
+  }
+  
+  .bs-logo-text small {
+    font-size: 10px;
+    color: #aaa;
+  }
+  .bs-item:hover {
+    transform: translateY(-2px);
+    transition: 0.3s;
+  }
+  
+  .bs-logo-item:hover {
+    transform: scale(1.05);
+  }
+  
+  /* ===== MOBILE ===== */
+  @media (max-width: 768px) {
+    .bs-container {
+      grid-template-columns: 1fr;
+    }
+  
+    .bs-features-bar {
+      overflow-x: auto;
+      gap: 20px;
+      scrollbar-width: none;
+    }
+  
+    .bs-features-bar::-webkit-scrollbar {
+      display: none;
+    }
+  }

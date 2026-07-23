@@ -1,0 +1,107 @@
+.addfunds-container {
+
+    min-height: 100vh;
+  
+    display: flex;
+  
+    justify-content: center;
+  
+    align-items: center;
+  
+    background:
+      linear-gradient(
+        135deg,
+        #0f172a,
+        #111827,
+        #1e293b
+      );
+  
+    padding: 20px;
+  
+  }
+  
+  
+  .addfunds-card {
+  
+    width: 400px;
+  
+    background: rgba(17,24,39,0.95);
+  
+    padding: 40px;
+  
+    border-radius: 20px;
+  
+    border:
+      1px solid rgba(255,255,255,0.08);
+  
+    box-shadow:
+      0 0 25px rgba(212,175,55,0.25);
+  
+  }
+  
+  
+  .addfunds-title {
+  
+    text-align: center;
+  
+    color: gold;
+  
+    margin-bottom: 15px;
+  
+  }
+  
+  
+  .addfunds-subtitle {
+  
+    text-align: center;
+  
+    color: #d1d5db;
+  
+    margin-bottom: 25px;
+  
+  }
+  
+  
+  .addfunds-input {
+  
+    width: 100%;
+  
+    padding: 14px;
+  
+    border-radius: 10px;
+  
+    border: 1px solid #374151;
+  
+    background: #1f2937;
+  
+    color: white;
+  
+    margin-bottom: 20px;
+  
+  }
+  
+  
+  .addfunds-button {
+  
+    width: 100%;
+  
+    padding: 14px;
+  
+    border: none;
+  
+    border-radius: 10px;
+  
+    background:
+      linear-gradient(
+        45deg,
+        gold,
+        #f5c542
+      );
+  
+    color: black;
+  
+    font-weight: bold;
+  
+    cursor: pointer;
+  
+  }
