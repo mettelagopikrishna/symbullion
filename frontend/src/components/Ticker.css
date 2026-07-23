@@ -1,0 +1,176 @@
+.live-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0b0f1a;
+  padding: 10px 20px;
+  border-bottom: 1px solid #2a2f45;
+  font-family: "Inter", sans-serif;
+}
+
+/* ===== LIVE BUTTON ===== */
+.live-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #111827;
+  color: #facc15;
+  border: 1px solid #facc15;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Shine effect like LOGIN */
+.live-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(250, 204, 21, 0.4),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.live-btn:hover {
+  background: rgba(250, 204, 21, 0.2);
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.6);
+  transform: translateY(-2px);
+}
+
+.live-btn:hover::before {
+  left: 100%;
+}
+
+/* ===== LIVE DOT BLINK ===== */
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #facc15;
+  border-radius: 50%;
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ===== CENTER ===== */
+.live-data {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #e5e7eb;
+  font-size: 14px;
+  flex: 1;
+  justify-content: center;
+}
+
+/* ITEM */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+/* HOVER */
+.item:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* ===== ALIGNMENT FIX ===== */
+/* GOLD slightly LEFT */
+.item:first-child {
+  margin-left: -10px;
+}
+
+/* USD/INR slightly RIGHT */
+.item:last-child {
+  margin-left: 20px;
+}
+
+/* ===== COLORS ===== */
+.gold1 {
+  color: #facc15;
+  font-weight: 600;
+}
+
+.silver1 {
+  color: #c0c0c0;
+  font-weight: 600;
+}
+
+.usd {
+  color: #e2e0d8;
+  font-weight: 600;
+}
+
+/* VALUE HOVER GLOW */
+.item:hover .gold {
+  color: #ffd700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+.item:hover .silver {
+  color: #ffffff;
+}
+
+.item:hover .usd {
+  color: #facc15;
+}
+
+/* ===== UP / DOWN ===== */
+.up {
+  color: #22c55e;
+  font-size: 12px;
+}
+
+.down {
+  color: #ef4444;
+  font-size: 12px;
+}
+
+/* HOVER EFFECT */
+.item:hover .up {
+  color: #00ff88;
+  text-shadow: 0 0 6px rgba(0,255,136,0.5);
+}
+
+.item:hover .down {
+  color: #ff4d4d;
+  text-shadow: 0 0 6px rgba(255,77,77,0.5);
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  color: #444;
+  transition: 0.3s;
+}
+
+.item:hover + .divider {
+  color: #888;
+}
+
+/* ===== RIGHT SIDE ===== */
+.updated {
+  color: #9ca3af;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.updated:hover {
+  color: #facc15;
+}

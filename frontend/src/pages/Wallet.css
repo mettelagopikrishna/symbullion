@@ -1,0 +1,53 @@
+.wallet-page {
+
+    min-height: 100vh;
+  
+    background: #0f1419;
+  
+    padding: 40px;
+  
+    color: white;
+  }
+  
+  .wallet-page h1 {
+  
+    text-align: center;
+  
+    margin-bottom: 30px;
+  
+    color: #d4af37;
+  }
+  
+  .wallet-card {
+  
+    max-width: 500px;
+  
+    margin: auto;
+  
+    background: rgba(255,255,255,0.05);
+  
+    border: 1px solid #d4af37;
+  
+    border-radius: 20px;
+  
+    padding: 30px;
+  
+    box-shadow:
+      0 0 20px rgba(212,175,55,0.25);
+  }
+  
+  .wallet-card h3 {
+  
+    margin-top: 20px;
+  
+    color: #ffd700;
+  }
+  
+  .wallet-card p {
+  
+    font-size: 20px;
+  
+    margin-top: 5px;
+  
+    color: #ffffff;
+  }

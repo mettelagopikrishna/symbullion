@@ -1,0 +1,107 @@
+.remaining-payment-container {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff8dc 0%, #f4e4a6 45%, #d9d9d9 100%);
+  border: 2px solid #d4af37;
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25);
+  font-family: "Inter", sans-serif;
+  text-align: center;
+}
+
+.remaining-payment-container h2 {
+  color: #b8860b;
+  font-size: 28px;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.booking-summary {
+  text-align: left;
+  margin: 20px 0;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+}
+
+.booking-summary p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+}
+
+.booking-summary p span {
+  color: #777;
+  font-weight: 600;
+}
+
+.timer-display {
+  font-size: 30px;
+  font-weight: bold;
+  color: #d4af37;
+  margin: 20px 0;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+}
+
+.pay-remaining-btn {
+  width: 100%;
+  padding: 15px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(90deg, #d4af37, #f7d774);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(212,175,55,0.35);
+}
+
+.pay-remaining-btn:hover:not(:disabled) {
+  background: linear-gradient(90deg, #b8860b, #d4af37);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212,175,55,0.45);
+}
+
+.pay-remaining-btn:disabled {
+  background: #cfcfcf;
+  color: #666;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.error-text {
+  color: #d32f2f;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 15px 0;
+}
+
+.expired-block,
+.completed-block {
+  margin-top: 20px;
+}
+
+.expired-block button,
+.completed-block button {
+  padding: 12px 24px;
+  background: linear-gradient(90deg, #c0c0c0, #8f8f8f);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.expired-block button:hover,
+.completed-block button:hover {
+  background: linear-gradient(90deg, #8f8f8f, #696969);
+}

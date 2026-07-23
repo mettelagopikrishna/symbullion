@@ -1,0 +1,102 @@
+.book-container {
+
+    min-height: 100vh;
+  
+    background: #050816;
+  
+    display: flex;
+  
+    justify-content: center;
+  
+    align-items: center;
+  
+  }
+  
+  .book-card {
+  
+    width: 420px;
+  
+    background: #0f172a;
+  
+    border: 1px solid gold;
+  
+    border-radius: 20px;
+  
+    padding: 40px;
+  
+    color: white;
+  
+    box-shadow:
+      0 0 30px
+      rgba(255,215,0,0.2);
+  
+  }
+  
+  .book-card h1 {
+  
+    color: gold;
+  
+    margin-bottom: 30px;
+  
+    text-align: center;
+  
+  }
+  
+  .book-row {
+  
+    display: flex;
+  
+    justify-content: space-between;
+  
+    margin-bottom: 20px;
+  
+    font-size: 18px;
+  
+  }
+  
+  .buy-btn {
+  
+    width: 100%;
+  
+    padding: 14px;
+  
+    background: gold;
+  
+    color: black;
+  
+    border: none;
+  
+    border-radius: 10px;
+  
+    font-weight: bold;
+  
+    cursor: pointer;
+  
+    margin-top: 20px;
+  
+  }
+  
+  .disable-btn {
+  
+    width: 100%;
+  
+    padding: 14px;
+  
+    background: gray;
+  
+    color: white;
+  
+    border: none;
+  
+    border-radius: 10px;
+  
+    cursor: not-allowed;
+  
+    margin-top: 20px;
+  
+  }
+  .silver-title {
+
+    color: silver;
+  
+  }
