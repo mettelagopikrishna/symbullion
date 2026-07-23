@@ -9,17 +9,56 @@ app.use(cors());
 app.use(express.json());
 
 
+
 // ✅ IMPORT ROUTES
 const orderRoutes = require("./routes/order");
 const bookingRoutes = require("./routes/booking");
 const authRoutes = require("./routes/auth");
 const kycRoutes = require("./routes/kyc");
+const paymentRoutes =
+require("./routes/payment");
+const tradeRoutes =
+  require("./routes/trade");
+  const pendingRoutes =
+  require("./routes/pending");
+  // const withdrawRoutes =
+  // require("./routes/withdraw");
+  const remainingPaymentRoutes =
+require("./routes/remainingPayment");
 
 // ✅ API ROUTES
 app.use("/api/order", orderRoutes);
 app.use("/api/booking", bookingRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/kyc", kycRoutes);
+
+//app.use("/api", paymentRoutes);
+
+app.use(
+  "/api/payment",
+  paymentRoutes
+);
+
+
+app.use(
+  "/api/trade",
+  tradeRoutes
+);
+
+app.use(
+  "/api/pending-orders",
+  pendingRoutes
+);
+
+// app.use(
+//   "/api/withdraw",
+//   withdrawRoutes
+// );
+
+app.use(
+  "/api/remaining-payment",
+  remainingPaymentRoutes
+);
 
 // ✅ TEST ROUTE
 app.get("/", (req, res) => {
@@ -101,172 +140,307 @@ scrapeSymbullion();
 // run every 1 minute
 setInterval(scrapeSymbullion, 60000);
 
-// ✅ AUTO CANCEL EXPIRED ORDERS
+//   setInterval(() => {
+    
+//       // console.log(
+//       //   "⏳ Checking expired orders..."
+//       // );
+    
+//       db.query(
+    
+//         `
+//       SELECT *
+//       FROM orders
+//       WHERE status='pending'
+//       AND expires_at <= NOW()
+//       AND refund_processed = 0
+//       `,
+    
+//         (err, orders) => {
+    
+//           if (err) {
+    
+//             console.log(err);
+    
+//             return;
+    
+//           }
+    
+//           orders.forEach((order) => {
+    
+//             console.log(
+//               "❌ Expired:",
+//               order.order_id
+//             );
+          
+//                     console.log(
+//                       "❌ ORDER EXPIRED:",
+//                       order.order_id
+//                     );
+    
+    
+//                     // ✅ RETURN MONEY
+    
+//             db.query(
+    
+//               `
+//               UPDATE users
+//               SET wallet_balance =
+//               wallet_balance + ?
+//               WHERE id = ?
+//               `,
+    
+//               [
+    
+//                 order.paid_amount,
+    
+//                 order.user_id
+    
+//               ],
+    
+//               (refundErr) => {
+    
+//                 if (refundErr) {
+    
+//                   console.log(
+//                     "REFUND ERROR:",
+//                     refundErr
+//                   );
+    
+//                   return;
+    
+//                 }
+    
+//                 console.log(
+//                   "💰 REFUND SUCCESS:",
+//                   order.paid_amount
+//                 );
+    
+               
+              
+                
+//                     // ✅ CANCEL BOOKING
+                
+//                     // STEP 1: Get booking details
+//                    db.query(
+//                     `
+//                     SELECT id, coin_name, grams
+//                     FROM bookings
+//                     WHERE order_id=?
+//                     AND refund_processed=0
+//                     LIMIT 1
+//                     `,
+//                     [order.order_id],
+//                     (err, rows) => {
+    
+//                       console.log("Booking rows:", rows);
+    
+//                      if (err) {
+//                      console.log(err);
+//                      return;
+//                     }
+    
+//                  if (rows.length > 0) {
+    
+//                       const booking = rows[0];
+          
+//                       console.log("Booking:", booking);
+//                       console.log("Order User:", order.user_id);
+    
+    
+        
+    
+    
+//                     // STEP 2: Expire booking
+//                     db.query(
+//                        `
+//                           UPDATE bookings
+//                            SET
+//                           buying_status='expired',
+//                             payment_status='refunded',
+//                            refund_processed=1
+//                            WHERE id=?
+//                            AND refund_processed=0
+//                            `,
+//                            [booking.id],
+//                            (bookingErr) => {
+            
+//                            if (bookingErr) {
+//                              console.log("BOOKING UPDATE ERROR:", bookingErr);
+//                               return;
+//                             }
+            
+//                            console.log("✅ BOOKING EXPIRED");
+            
+//                            });
+//                          }
+    
+    
+//                         // LAST STEP: Mark order as expired
+//                          db.query(
+//                          `
+//                           UPDATE orders
+//                           SET
+//                           status='expired',
+//                           refund_processed=1
+//                           WHERE id=?
+//                           AND refund_processed=0
+//                          `,
+//                           [order.id],
+//                           (orderErr, result) => {
+                  
+//                           if (orderErr) {
+//                           console.log(orderErr);
+//                           return;
+//                           }
+                  
+//                           console.log("ORDER UPDATE RESULT:", result);
+                  
+//                           console.log("Affected Rows:", result.affectedRows);
+                  
+//                           console.log("Changed Rows:", result.changedRows);
+                  
+//                           console.log("Order ID:", order.id);
+                  
+//                           console.log("Order Number:", order.order_id);
+                  
+//                     });
+      
+//                   }
+            
+//                 );
+            
+//               }
+//             );
+
+//       });
+
+//     }
+
+//   );
+
+// }, 60000);
+
+
+// // API
+// app.get("/prices", (req, res) => {
+//   res.json(cachedData);
+// });
+
+// app.listen(5000, () => {
+//   console.log("🚀 Server running at http://localhost:5000");
+// });
+
+
+// Check expired orders every minute
 setInterval(() => {
-
-  db.query(
-    `UPDATE orders o
-    JOIN bookings b
-    ON o.order_id = b.order_id
-    SET o.status='cancelled'
-    WHERE b.expires_at < NOW()
-    AND o.status='pending'
-    `,
-    (err, result) => {
-
-      if (err) {
-
-        console.log(err);
-
-      } else {
-
-        console.log(
-          "⏳ Expired Orders:",
-          result.affectedRows
-        );
-
-      }
-
-    }
-  );
-
-}, 60000);
-
-// ✅ EVERY 30 MINUTES
-cron.schedule("*/30 * * * *", () => {
-
-  console.log(
-    "⏰ Checking pending orders..."
-  );
 
   db.query(
     `
     SELECT *
     FROM orders
     WHERE status='pending'
+      AND expires_at <= NOW()
+      AND refund_processed = 0
     `,
     (err, orders) => {
 
       if (err) {
-
-        console.log(err);
-
+        console.log("SELECT ORDER ERROR:", err);
         return;
       }
 
       orders.forEach((order) => {
 
+        console.log("⏰ Processing:", order.order_id);
+
+        // STEP 1: Lock this order first
         db.query(
           `
-          SELECT *
-          FROM users
+          UPDATE orders
+          SET
+              status='expired',
+              refund_processed=1
           WHERE id=?
+          AND status='pending'
+          AND refund_processed=0
           `,
-          [order.user_id],
-          (err2, users) => {
+          [order.id],
+          (lockErr, lockResult) => {
 
-            if (err2) {
-
-              console.log(err2);
-
+            if (lockErr) {
+              console.log("LOCK ERROR:", lockErr);
               return;
             }
 
-            if (
-              users.length === 0
-            ) return;
-
-            const user =
-              users[0];
-
-            // ✅ FULL AMOUNT CHECK
-            if (
-
-              Number(
-                user.wallet_balance
-              ) >=
-
-              Number(
-                order.total_amount
-              )
-
-            ) {
-
-              // ✅ CONFIRM ORDER
-              db.query(
-                `
-                UPDATE orders
-                SET status='completed'
-                WHERE order_id=?
-                `,
-                [order.order_id],
-                (err3) => {
-
-                  if (err3) {
-
-                    console.log(err3);
-
-                    return;
-                  }
-
-                  console.log(
-                    "✅ Trade confirmed:",
-                    order.order_id
-                  );
-
-                }
-              );
-
+            if (lockResult.affectedRows === 0) {
+              console.log("Already refunded:", order.order_id);
+              return;
             }
 
-            else {
+            // STEP 2: Refund wallet
+            db.query(
+              `
+              UPDATE users
+              SET wallet_balance = wallet_balance + ?
+              WHERE id = ?
+              `,
+              [order.paid_amount, order.user_id],
+              (refundErr) => {
 
-              // ✅ TIMER CHECK
-              const now =
-                new Date();
+                if (refundErr) {
+                  console.log("REFUND ERROR:", refundErr);
+                  return;
+                }
 
-              const expire =
-                new Date(
-                  order.expires_at
-                );
+                console.log("💰 Wallet Refunded:", order.order_id);
 
-              // ✅ 4 HOURS OVER
-              if (
-                now > expire
-              ) {
-
-                // CANCEL ORDER
+                // STEP 3: Expire booking
                 db.query(
                   `
-                  UPDATE orders
-                  SET status='cancelled'
+                  UPDATE bookings
+                  SET
+                    buying_status='expired',
+                    payment_status='refunded',
+                    refund_processed=1
                   WHERE order_id=?
+                  AND refund_processed=0
                   `,
-                  [order.order_id]
-                );
+                  [order.order_id],
+                  (bookingErr) => {
 
-                // REFUND 20%
-                db.query(
-                  `
-                  UPDATE users
-                  SET wallet_balance =
-                  wallet_balance + ?
-                  WHERE id=?
-                  `,
-                  [
-                    order.required_amount,
-                    order.user_id
-                  ]
-                );
+                    if (bookingErr) {
+                      console.log("BOOKING UPDATE ERROR:", bookingErr);
+                      return;
+                    }
 
-                console.log(
-                  "❌ Order cancelled:",
-                  order.order_id
+                    console.log("✅ Booking Expired");
+
+                    // // STEP 4: Expire order
+                    // db.query(
+                    //   `
+                    //   UPDATE orders
+                    //   SET status='expired'
+                    //   WHERE id=?
+                    //   `,
+                    //   [order.id],
+                    //   (orderErr) => {
+
+                    //     if (orderErr) {
+                    //       console.log("ORDER UPDATE ERROR:", orderErr);
+                    //       return;
+                    //     }
+
+                    //     console.log("✅ Order Expired:", order.order_id);
+
+                    //   }
+                    // );
+
+                  }
                 );
 
               }
-
-            }
+            );
 
           }
         );
@@ -276,9 +450,9 @@ cron.schedule("*/30 * * * *", () => {
     }
   );
 
-});
+}, 60000);
 
-// API
+/// API
 app.get("/prices", (req, res) => {
   res.json(cachedData);
 });
@@ -286,4 +460,3 @@ app.get("/prices", (req, res) => {
 app.listen(5000, () => {
   console.log("🚀 Server running at http://localhost:5000");
 });
-

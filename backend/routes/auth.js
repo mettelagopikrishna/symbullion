@@ -88,16 +88,19 @@ router.post("/signup", async (req, res) => {
     // SQL Injection Safe Query
 
     const insertQuery = `
-      INSERT INTO users
-      (
-        user_id,
-        first_name,
-        last_name,
-        mobile_number,
-        email,
-        password
-      )
-      VALUES (?, ?, ?, ?, ?, ?)
+    INSERT INTO users
+    (
+      user_id,
+      first_name,
+      last_name,
+      mobile_number,
+      email,
+      password,
+      wallet_balance,
+      authorized_limit,
+      utilized_limit
+    )
+    VALUES (?, ?, ?, ?, ?, ?, 0, 0, 0)
     `;
 
 
@@ -151,23 +154,48 @@ router.post("/login", async (req, res) => {
     password
 
   } = req.body;
-
+ 
+  console.log("LOGIN BODY:", req.body);
+  console.log("Email:", email);
+  console.log("Mobile:", mobile_number);
+  console.log("Password:", password);
+  
 
   try {
+   db.query(
 
-    db.query(
+      // "SELECT * FROM users WHERE user_id = ?",
 
-      "SELECT * FROM users WHERE user_id = ?",
+      
 
-      [user_id],
+      
+      `
+      SELECT *
+      FROM users
+      WHERE user_id = ?
+      AND (
+          email = ?
+          OR mobile_number = ?
+      )
+      `,
 
-      async (err, result) => {
+        // [user_id],
+      [
+        user_id,
+        email,
+        mobile_number
+      ],
 
+      
+        async (err, result) => {
+          
+          
         if (err) {
 
           return res.status(500).json({
             message: "Database Error ❌"
           });
+          
 
         }
 
@@ -337,16 +365,13 @@ if (!isMatch) {
     );
 
   } catch (err) {
-
-    console.log(err);
-
+    console.log("LOGIN ERROR:");
+    console.error(err);
+    console.error(err.stack);
+  
     return res.status(500).json({
-
-      message:
-        "Server Error ❌"
-
+      message: err.message
     });
-
   }
 
 });
@@ -357,17 +382,33 @@ router.get("/wallet/:user_id", (req, res) => {
   const { user_id } = req.params;
 
   db.query(
-    "SELECT wallet_balance FROM users WHERE id=?",
+
+    `
+    SELECT
+      id,
+      user_id,
+      wallet_balance,
+      gold_wallet,
+      silver_wallet,
+      authorized_limit,
+      utilized_limit
+    FROM users
+    WHERE id=?
+    `,
+  
     [user_id],
+  
     (err, result) => {
 
       if (err) {
 
+        console.log("WALLET API ERROR:", err);
+      
         return res.status(500).json({
           message: "DB error",
         });
+      
       }
-
       if (result.length === 0) {
 
         return res.status(404).json({
@@ -376,7 +417,25 @@ router.get("/wallet/:user_id", (req, res) => {
       }
 
       res.json({
-        wallet_balance: result[0].wallet_balance,
+
+        user_id:
+          result[0].user_id,
+      
+        wallet_balance:
+          result[0].wallet_balance,
+      
+        gold_wallet:
+          result[0].gold_wallet,
+      
+        silver_wallet:
+          result[0].silver_wallet,
+      
+        authorized_limit:
+          result[0].authorized_limit,
+      
+        utilized_limit:
+          result[0].utilized_limit
+      
       });
     }
   );
@@ -389,26 +448,233 @@ router.get("/wallet/:user_id", (req, res) => {
 
 router.post("/add-funds", (req, res) => {
 
-  const { user_id, amount } = req.body;
+  const {
+
+    user_id,
+
+    amount,
+
+    transaction_id
+
+  } = req.body;
+
+  // ✅ VALIDATION
+
+  if (
+
+    !user_id ||
+
+    !amount ||
+
+    !transaction_id
+
+  ) {
+
+    return res.status(400).json({
+
+      message:
+        "All fields required ❌"
+
+    });
+
+  }
+
+  // ✅ CHECK DUPLICATE TRANSACTION
 
   db.query(
-    "UPDATE users SET wallet_balance = wallet_balance + ? WHERE id = ?",
-    [amount, user_id],
-    (err) => {
+
+    `
+    SELECT *
+    FROM deposits
+    WHERE transaction_id=?
+    `,
+
+    [transaction_id],
+
+    (err, existingTxn) => {
 
       if (err) {
 
+        console.log(err);
+
         return res.status(500).json({
-          message: "Add funds failed",
+
+          message:
+            "DB Error"
+
         });
+
       }
 
-      res.json({
-        message: "Funds added successfully ✅",
-      });
-    }
-  );
-});
+      // ✅ ALREADY EXISTS
 
+      if (existingTxn.length > 0) {
+
+        return res.status(400).json({
+
+          message:
+            "Transaction already processed ❌"
+
+        });
+
+      }
+
+      // ✅ GET USER
+
+      db.query(
+
+        `
+        SELECT *
+        FROM users
+        WHERE id=?
+        `,
+
+        [user_id],
+
+        (err2, userData) => {
+
+          if (err2) {
+
+            console.log(err2);
+
+            return res.status(500).json({
+
+              message:
+                "User fetch failed"
+
+            });
+
+          }
+
+          // ✅ USER NOT FOUND
+
+          if (userData.length === 0) {
+
+            return res.status(404).json({
+
+              message:
+                "User not found"
+
+            });
+
+          }
+
+          const user =
+            userData[0];
+
+          // ✅ NEW BALANCE
+
+          const newBalance =
+
+            Number(
+              user.wallet_balance
+            )
+
+            +
+
+            Number(amount);
+
+          // ✅ UPDATE WALLET
+
+          db.query(
+
+            `
+            UPDATE users
+            SET 
+            wallet_balance=?,
+            authorized_limit = ?
+            WHERE id=?
+            `,
+
+            [
+              newBalance,
+              newBalance * 5,
+              user_id
+            ],
+
+            (err3) => {
+
+              if (err3) {
+
+                console.log(err3);
+
+                return res.status(500).json({
+
+                  message:
+                    "Wallet update failed"
+
+                });
+
+              }
+
+              // ✅ SAVE DEPOSIT
+
+              db.query(
+
+                `
+                INSERT INTO deposits
+                (
+                  user_id,
+                  amount,
+                  transaction_id,
+                  status
+                )
+                VALUES (?, ?, ?, 'completed')
+                `,
+
+                [
+
+                  user_id,
+
+                  amount,
+
+                  transaction_id
+
+                ],
+
+                (err4) => {
+
+                  if (err4) {
+
+                    console.log(err4);
+
+                    return res.status(500).json({
+
+                      message:
+                        "Deposit save failed"
+
+                    });
+
+                  }
+
+                  // ✅ SUCCESS
+
+                  res.json({
+
+                    message:
+                      "Funds added successfully ✅",
+
+                    wallet_balance:
+                      newBalance
+
+                  });
+
+                }
+
+              );
+
+            }
+
+          );
+
+        }
+
+      );
+
+    }
+
+  );
+
+});
 
 module.exports = router;

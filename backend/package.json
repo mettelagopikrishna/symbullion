@@ -10,11 +10,12 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "cheerio": "^1.2.0",
     "cors": "^2.8.6",
     "express": "^5.2.1",
     "mysql2": "^3.22.3",
-    "node-cron": "^4.2.1",
+    "node-cron": "^4.5.0",
     "puppeteer": "^24.42.0"
   }
 }
